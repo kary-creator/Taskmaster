@@ -1,0 +1,51 @@
+<template id="auth-form-template">
+    <div class="tab-container">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="signup">Sign Up</button>
+    </div>
+
+    <div class="input-group" id="name-group" style="display: none;">
+        <label>Full Name<span class="required">*</span></label>
+        <div class="input-wrapper">
+            <svg class="input-icon" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <input type="text" id="name-input" placeholder="John Doe">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Email Address<span class="required">*</span></label>
+        <div class="input-wrapper">
+            <svg class="input-icon" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <input type="email" id="email-input" placeholder="hello@example.com">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>Password<span class="required">*</span></label>
+        <div class="input-wrapper">
+            <svg class="input-icon" fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <input type="password" id="password-input" placeholder="••••••••">
+        </div>
+        <p class="password-hint" id="password-hint" style="display: none;">Password must be at least 6 characters long</p>
+    </div>
+
+    <div class="button-group">
+        <button class="help-btn" id="help-btn">
+            <svg fill="none" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Help?
+        </button>
+        <button class="submit-btn" id="submit-btn">Next Step</button>
+    </div>
+
+    <div class="terms">
+        By continuing, you agree to our <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+    </div>
+</template>

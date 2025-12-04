@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="components/sidebar/sidebar.css">
+    <link rel="stylesheet" href="components/stat-card/stat-card.css">
+    <link rel="stylesheet" href="components/action-card/action-card.css">
+
+  </head>
+<body>
+    <div id="dashboard-app"></div>
+
+    <!-- Templates -->
+    <template id="sidebar-template">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="app-logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <span class="app-name">TaskMaster</span>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" data-user-avatar>N</div>
+                <div class="user-details">
+                    <div class="user-name" data-user-name>Nancy Karimi</div>
+                    <div class="user-email" data-user-email>kariminancy097@gmail.com</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" data-nav></nav>
+            <button class="logout-btn" data-logout>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                Logout
+            </button>
+        </aside>
+    </template>
+
+    <template id="stat-card-template">
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title" data-title></span>
+                <div class="stat-icon" data-icon-container></div>
+            </div>
+            <div class="stat-value" data-value></div>
+            <div class="stat-subtitle" data-subtitle></div>
+        </div>
+    </template>
+
+    <template id="action-card-template">
+        <div class="action-card">
+            <div class="action-icon" data-action-icon></div>
+            <div>
+                <div class="action-title" data-action-title></div>
+                <div class="action-subtitle" data-action-subtitle></div>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            let userData = null;
+            try { userData = JSON.parse(localStorage.getItem('taskmaster_user')); } catch (e) { }
+            
+            if (!userData) return;
+            setTimeout(() => {
+                const sb = document.querySelector('app-sidebar');
+                if (sb) {
+                  const nameEl = sb.querySelector('[data-user-name]');
+                  const emailEl = sb.querySelector('[data-user-email]');
+                  const avatarEl = sb.querySelector('[data-user-avatar]');
+                  if (nameEl) nameEl.textContent = 'Nancy Karimi';
+                  if (emailEl) emailEl.textContent = 'kariminancy097@gmail.com';
+                  if (avatarEl) avatarEl.textContent = 'N';
+                }
+            }, 10);
+        });
+    </script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        localStorage.setItem('taskmaster_user', JSON.stringify({ name: 'Nancy Karimi', email: 'kariminancy097@gmail.com', loggedIn: true }));
+        location.reload();
+    </script>
+</body>
+</html>
